@@ -1,0 +1,87 @@
+@import "@fontsource-variable/figtree";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+
+  --color-canvas: #f8f6f9;
+  --color-ink: #241722;
+  --color-muted: #6d5f6b;
+  --color-line: #e6dfe6;
+
+  --color-wine-50: #fcf2f6;
+  --color-wine-100: #f8e1ea;
+  --color-wine-200: #efc0d2;
+  --color-wine-300: #dd8fae;
+  --color-wine-500: #a62f61;
+  --color-wine-600: #8a1f4d;
+  --color-wine-700: #70163d;
+  --color-wine-800: #551030;
+  --color-wine-900: #3f0d27;
+  --color-wine-950: #2e081c;
+
+  --color-iris-50: #f4f1fb;
+  --color-iris-100: #e8e1f7;
+  --color-iris-300: #b7a1e3;
+  --color-iris-500: #7a55c0;
+  --color-iris-600: #6541a8;
+
+  --color-good: #17714a;
+  --color-good-soft: #e3f4eb;
+  --color-bad: #b3261e;
+  --color-bad-soft: #fcebe9;
+  --color-warn: #8a5300;
+  --color-warn-soft: #fdf1d9;
+
+  --shadow-raised: 0 1px 2px rgb(63 13 39 / 0.05), 0 4px 14px -6px rgb(63 13 39 / 0.1);
+  --shadow-float: 0 12px 40px -8px rgb(46 8 28 / 0.3);
+
+  --animate-rise: rise 180ms ease-out;
+  --animate-fade: fade 150ms ease-out;
+  --animate-slide: slide 200ms ease-out;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+  @keyframes slide {
+    from { transform: translateX(-100%); }
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink font-sans text-[15px] leading-normal antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, select, [role='button'], summary { cursor: pointer; }
+  button:disabled, select:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-iris-500); outline-offset: 2px; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .panel { @apply rounded-2xl border border-line bg-white; }
+  .input {
+    @apply w-full rounded-lg border border-[#d6ccd5] bg-white px-3 py-2 text-ink transition-colors placeholder:text-[#93868f]
+      hover:border-[#bcaebb] focus:border-iris-500 focus:outline-2 focus:outline-offset-0 focus:outline-iris-100
+      disabled:bg-canvas disabled:text-muted aria-invalid:border-bad;
+  }
+  select.input {
+    @apply appearance-none truncate bg-no-repeat pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236d5f6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.65rem center;
+  }
+  .check { @apply size-[18px] shrink-0 cursor-pointer accent-wine-600; }
+
+  /* Demo results are always hatched, everywhere, so they never look like a real post. */
+  .hatch {
+    background-image: repeating-linear-gradient(-45deg, rgb(138 83 0 / 0.13) 0 4px, transparent 4px 9px);
+  }
+  .skeleton { @apply animate-pulse rounded-lg bg-[#ece6ec]; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
