@@ -12,7 +12,7 @@ import { duration, fileSize } from '../../utils/format.js';
 import Button from '../common/Button.jsx';
 import EmptyState from '../common/EmptyState.jsx';
 import ErrorState from '../common/ErrorState.jsx';
-import Field, { Checkbox, TagInput } from '../common/Field.jsx';
+import Field, { Checkbox } from '../common/Field.jsx';
 import { PageLoader } from '../common/Loader.jsx';
 import PlatformIcon from '../common/PlatformIcon.jsx';
 import { InstagramFields, YoutubeFields } from '../media/ContentFields.jsx';
@@ -21,6 +21,7 @@ import MediaPreview from '../media/MediaPreview.jsx';
 import HistoryDetails from './HistoryDetails.jsx';
 import IssueList from './IssueList.jsx';
 import { DemoFailureOptions, PlatformPicker, YoutubeOptions, defaultYoutubeOptions } from './PublishOptions.jsx';
+import PeoplePicker from './PeoplePicker.jsx';
 import PublishingBoard from './PublishingBoard.jsx';
 import Step from './Step.jsx';
 import { useRetry } from './useRetry.jsx';
@@ -64,13 +65,6 @@ function Composer({ media, onChange, onReset }) {
   const [useCover, setUseCover] = useState(false);
   const [tagged, setTagged] = useState([]);
   const [collabs, setCollabs] = useState([]);
-  const usernames = (max, set) => (list) => {
-    const names = [...new Set(list.map((n) => n.replace(/^@/, '').toLowerCase()))];
-    const valid = names.filter((n) => /^[a-z0-9._]{1,30}$/.test(n));
-    if (valid.length < names.length) toast.error('That is not a valid Instagram username.');
-    if (valid.length > max) toast.error(`Add at most ${max}.`);
-    set(valid.slice(0, max));
-  };
   const [saveContent, setSaveContent] = useState(true);
   const [fail, setFail] = useState([]);
   const [templateId, setTemplateId] = useState('');
@@ -111,7 +105,7 @@ function Composer({ media, onChange, onReset }) {
         mediaId: media.id,
         platforms: chosen,
         content: {
-          instagram: { caption: text.caption, hashtags: text.hashtags, useThumbnailAsCover: useCover, collaborators: collabs, userTags: tagged.map((username) => ({ username, x: 0.5, y: 0.5 })) },
+          instagram: { caption: text.caption, hashtags: text.hashtags, useThumbnailAsCover: useCover, collaborators: collabs.map((p) => p.username), userTags: tagged.map((p) => ({ username: p.username, x: 0.5, y: 0.5 })) },
           youtube: { title: text.youtubeTitle, description: text.youtubeDescription, tags: text.tags, ...youtube },
         },
         saveContent,
@@ -168,12 +162,9 @@ function Composer({ media, onChange, onReset }) {
                 <h3 className="mb-3 flex items-center gap-2 font-semibold"><PlatformIcon platform="instagram" size={18} />Instagram {isPhoto ? 'photo' : 'Reel'}</h3>
                 <InstagramFields value={text} onChange={patch} />
                 <div className="mt-4 space-y-4">
-                  <Field label="Tag people" hint="Press Enter after each username.">
-                    <TagInput value={tagged} onChange={usernames(20, setTagged)} prefix="@" splitOnSpace placeholder="username" />
-                  </Field>
-                  <Field label="Collaborators" count={collabs.length} max={3} hint="They get an invite and must accept it before the post shows on their profile.">
-                    <TagInput value={collabs} onChange={usernames(3, setCollabs)} prefix="@" splitOnSpace placeholder="username" />
-                  </Field>
+                  <PeoplePicker label="Tag people" value={tagged} onChange={setTagged} max={20} />
+                  <PeoplePicker label="Collaborators" value={collabs} onChange={setCollabs} max={3} />
+                  <p className="text-xs text-muted">Collaborator ko invite jata hai; accept karne par hi post unki profile par dikhega.</p>
                 </div>
                 {!isPhoto && <div className="mt-4"><Checkbox label="Use the assigned thumbnail as the Reel cover" hint={media.thumbnailId ? 'Instagram crops covers to 9:16.' : 'Assign a thumbnail to this video first.'} checked={useCover} disabled={!media.thumbnailId} onChange={setUseCover} /></div>}
                 <div className="mt-4"><IssueList issues={issuesFor('instagram')} /></div>
