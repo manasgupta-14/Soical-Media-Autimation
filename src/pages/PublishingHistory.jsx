@@ -80,7 +80,7 @@ export default function PublishingHistory() {
                     <td>{typeName(r)}</td>
                     <td><span className="flex items-center gap-2"><PlatformIcon platform={r.platform} />{PLATFORM_NAMES[r.platform]}</span></td>
                     <td className="max-w-32 truncate">{r.templateName || <span className="text-muted">None</span>}</td>
-                    <td><StatusBadge status={r.publishingStatus} isDemo={r.isDemo} /></td>
+                    <td><StatusBadge status={r.publishingStatus} isDemo={r.isDemo} />{r.deletedAt && <span className="ml-1 text-xs font-medium text-red-700">Deleted</span>}</td>
                     <td className="whitespace-nowrap">{format.date(r.publishedAt) || <span className="text-muted">Not published</span>}</td>
                     <td className="whitespace-nowrap">{format.time(r.publishedAt)}</td>
                     <td className="max-w-36 truncate" title={r.externalPostId || undefined}>{r.externalPostId || <span className="text-muted">None</span>}</td>

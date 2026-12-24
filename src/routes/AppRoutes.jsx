@@ -15,6 +15,7 @@ const PublishMedia = lazy(() => import('../pages/PublishMedia.jsx'));
 const SocialAccounts = lazy(() => import('../pages/SocialAccounts.jsx'));
 const PublishingHistory = lazy(() => import('../pages/PublishingHistory.jsx'));
 const Settings = lazy(() => import('../pages/Settings.jsx'));
+const PlatformLibrary = lazy(() => import('../pages/PlatformLibrary.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 
 export default function AppRoutes() {
@@ -32,6 +33,7 @@ export default function AppRoutes() {
           <Route path="publish" element={<PublishMedia />} />
           <Route path="accounts" element={<SocialAccounts />} />
           <Route path="history" element={<PublishingHistory />} />
+          <Route path="library" element={<PlatformLibrary />} />
           <Route path="settings" element={<Settings />} />
           <Route path="*" element={<NotFound />} />
         </Route>
